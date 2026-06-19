@@ -1,53 +1,37 @@
-# Vidhyashree Travels Landing Page & Git Sync Tool
+# Vidhyashree Travels Website
 
-A high-performance, glassmorphic travel website landing page inspired by premium layout designs. Includes a background watcher script that automatically commits and pushes your code changes directly to GitHub as you save files.
+A premium, highly interactive, and responsive website built for **Vidhyashree Travels** (Bhilai, Chhattisgarh), specializing in domestic and international group tours with 100% pure vegetarian meals.
 
-## Website Features
-- **Dynamic Slider/Carousel**: Beautiful transitions between travel cards.
-- **Synced Video-like Backgrounds**: Page background crossfades to match the selected destination.
-- **Glassmorphic Navigation & Modals**: Elegant design details including blur, shadow, and gold highlights.
-- **Fully Interactive Panels**: Built-in, sliding content panels for About Us, Packages, and Contact details.
-- **Local Storage Booking Integration**: Customers can submit inquiry requests which are stored securely in local storage.
+## Features
 
----
+- **"LOVE & Travel" Hero Theme**: Modern layout featuring typography and imagery, including a visual Search & Filter widget overlay.
+- **Glassmorphism Styling**: Sophisticated background blur elements for the navigation, cards, and modal components.
+- **100% Pure Veg Focus**: Eye-catching green veg badges highlighting the agency's primary unique selling proposition.
+- **Interactive Tour Cards**: Filterable grid (All, Domestic, International). Clicking any card slides/fades in a detailed tour modal.
+- **Day-Wise Itinerary & Inclusions Modal**: Rich layout containing duration, price badge, specific inclusions checkmark, and a vertical day-by-day timeline.
+- **Direct Call-to-Action**:
+  - **WhatsApp Booking Integrations**: Pre-fills the exact tour name and duration, instantly connecting users with the booking advisor on WhatsApp.
+  - **Comprehensive Contact Form**: Validates inputs (name, phone, destination, group count, notes) and drafts a formatted WhatsApp message to submit directly.
+- **Full SEO Optimization**: Descriptive meta tags, keyword tagging, open graph properties, and semantic headings hierarchy.
 
-## File Structure
-- `index.html`: Main layout and content.
-- `styles.css`: Styles, animations, glassmorphism tokens, and responsive mobile styling.
-- `script.js`: Interactive carousel, search triggers, navigation panel shifts, and local storage inquiry system.
-- `assets/`: Destination card and background images.
-- `watch.js`: Background script watching for code changes to push to GitHub automatically.
-- `setup-git.bat`: Configuration wizard to link your GitHub repository and launch the watcher.
+## Directory Structure
 
----
-
-## Getting Started
-
-### 1. Initial Setup
-To link this project to your GitHub repository and configure Git on your computer, simply double-click the `setup-git.bat` file in your project folder, or run it in your terminal:
-```bash
-./setup-git.bat
 ```
-The wizard will:
-1. Initialize a Git repository locally (if not already done).
-2. Configure your Git user details (if not already set up globally).
-3. Ask for your GitHub repository link and link it.
-4. Make the initial commit.
-5. Push the code to GitHub (you might see a GitHub sign-in popup).
-6. Automatically start the file watcher (`watch.js`).
-
-### 2. Auto-Sync to GitHub
-Whenever you edit files (`index.html`, `styles.css`, `script.js`) and save them, the watcher will notice the change and run:
-- `git add .`
-- `git commit -m "Auto-sync: updated [files]"`
-- `git push origin main`
-
-To run the watcher manually at any time, run:
-```bash
-node watch.js
+vs-travels/
+├── index.html        # Layout structure, meta settings, modal containers, and footer
+├── index.css         # Clean CSS, design tokens, keyframes, transitions, and responsive queries
+├── app.js            # Tour packages dataset, filter logic, dynamic modal renderer, and event handlers
+└── README.md         # Project documentation (this file)
 ```
 
----
+## Styling & Typography
 
-## Viewing the Website Locally
-You can double-click `index.html` to open the website directly in any web browser, or use a local dev server (like VS Code's Live Server extension) for live-reloading.
+- **Colors**: Deep Teal primary (`#0891b2`), Sunset Orange accent (`#f97316`), Leaf Green veg accent (`#15803d`), and Slate/Light Grey backgrounds.
+- **Fonts**: **Poppins** for headings and **Inter** for body copy.
+- **Icons**: Loaded via FontAwesome (solid & brand packs).
+
+## Deployment
+
+Deployable as a zero-dependency static site directly to:
+- **Vercel**: Deploy instantly via Git connection or using the Vercel CLI.
+- **GitHub Pages**: Fast hosting directly from the repository.
