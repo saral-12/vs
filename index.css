@@ -2058,3 +2058,28 @@ section {
         gap: 0;
     }
 }
+
+/* ==========================================
+   PAGE WRAPPER & SPA ROUTING STYLES
+   ========================================== */
+.page-wrapper {
+    display: none;
+    min-height: calc(100vh - 100px);
+}
+
+.page-wrapper.active-page {
+    display: block;
+    animation: fadeInPage 0.5s ease-out forwards;
+}
+
+@keyframes fadeInPage {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+

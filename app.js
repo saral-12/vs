@@ -246,10 +246,62 @@ const searchDateSelect = document.getElementById("search-date");
 const contactForm = document.getElementById("tour-inquiry-form");
 
 /* ==========================================
-   INITIALIZATION & NAVIGATION ACTIONS
+   SPA ROUTING SYSTEM & NAVIGATION ACTIONS
    ========================================== */
+function handleRouting() {
+    let pageId = window.location.hash.substring(1) || "home";
+    const validPages = ["home", "about", "packages", "destinations", "testimonials", "contact"];
+    
+    if (!validPages.includes(pageId)) {
+        pageId = "home";
+    }
+    
+    const pageWrappers = document.querySelectorAll(".page-wrapper");
+    const targetWrapper = document.getElementById(`${pageId}-page`);
+    
+    if (targetWrapper) {
+        // Deactivate all page wrappers
+        pageWrappers.forEach(w => w.classList.remove("active-page"));
+        
+        // Activate target wrapper
+        targetWrapper.classList.add("active-page");
+        
+        // Update active class on nav links
+        navLinks.forEach(link => {
+            link.classList.remove("active");
+            if (link.getAttribute("href") === `#${pageId}`) {
+                link.classList.add("active");
+            }
+        });
+        
+        // Close modal if open on routing
+        if (packageModal) {
+            packageModal.classList.remove("active");
+        }
+        document.body.style.overflow = "auto";
+        
+        // Force solid navbar background on all pages except Home
+        if (pageId === "home") {
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        } else {
+            navbar.classList.add("scrolled");
+        }
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: "instant" });
+    }
+}
+
+// Listen to Hash Changes
+window.addEventListener("hashchange", handleRouting);
+
 window.addEventListener("DOMContentLoaded", () => {
     renderPackages(TOUR_PACKAGES);
+    handleRouting();
     setupScrollAnimations();
 });
 
@@ -284,42 +336,23 @@ navLinks.forEach(link => {
             bars[1].style.opacity = "1";
             bars[2].style.transform = "none";
         }
-        
-        // Active status styling
-        navLinks.forEach(item => item.classList.remove("active"));
-        link.classList.add("active");
     });
 });
 
 // Header Scrolled Glassmorphism effect
 window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add("scrolled");
+    const pageId = window.location.hash.substring(1) || "home";
+    if (pageId === "home") {
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
     } else {
-        navbar.classList.remove("scrolled");
+        navbar.classList.add("scrolled");
     }
-    highlightActiveSection();
 });
 
-// Active link on scroll
-function highlightActiveSection() {
-    const scrollPos = window.scrollY + 120;
-    const sections = document.querySelectorAll("section");
-    
-    sections.forEach(sec => {
-        if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
-            const currentId = sec.getAttribute("id");
-            if (currentId) {
-                navLinks.forEach(link => {
-                    link.classList.remove("active");
-                    if (link.getAttribute("href") === `#${currentId}`) {
-                        link.classList.add("active");
-                    }
-                });
-            }
-        }
-    });
-}
 
 /* ==========================================
    RENDER & FILTER PACKAGES
@@ -403,11 +436,17 @@ function filterPackages(category) {
 
 // Quick trigger filters from other links (e.g. footer)
 window.triggerFilter = function(category) {
-    filterButtons.forEach(btn => {
-        if (btn.getAttribute("data-filter") === category) {
-            btn.click();
-        }
-    });
+    // Switch to packages page first
+    window.location.hash = "packages";
+    
+    // Slight delay to ensure the DOM updates before clicking
+    setTimeout(() => {
+        filterButtons.forEach(btn => {
+            if (btn.getAttribute("data-filter") === category) {
+                btn.click();
+            }
+        });
+    }, 100);
 };
 
 /* ==========================================
@@ -439,11 +478,8 @@ if (searchBtn) {
             });
         }
         
-        // Auto scroll to packages
-        const packagesSection = document.getElementById("packages");
-        if (packagesSection) {
-            packagesSection.scrollIntoView({ behavior: "smooth" });
-        }
+        // Redirect to packages page
+        window.location.hash = "packages";
         
         // Reset category buttons filter to 'all' to show search results correctly
         filterButtons.forEach(b => b.classList.remove("active"));
