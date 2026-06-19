@@ -29,38 +29,24 @@
     <!-- Header / Navigation -->
     <header class="navbar" id="main-navbar">
         <div class="nav-container">
-            <a href="#" class="logo-brand" id="nav-logo" style="display: flex; align-items: center; padding: 0;">
-                <svg width="130" height="74" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" style="display: block;">
-                    <!-- Back Pink Loops -->
-                    <path d="M 90 95 C 40 85, 30 135, 90 120 Z" fill="#ff4d6d" stroke="#d90429" stroke-width="2.5" />
-                    <path d="M 210 95 C 260 85, 270 135, 210 120 Z" fill="#ff4d6d" stroke="#d90429" stroke-width="2.5" />
-                    
-                    <!-- Yellow Lining Accents -->
-                    <polygon points="50,110 58,125 43,120" fill="#ffd166" />
-                    <polygon points="250,110 242,125 257,120" fill="#ffd166" />
-                    
-                    <!-- Globe Base Circle -->
-                    <circle cx="150" cy="85" r="60" fill="white" stroke="#d90429" stroke-width="3.5" />
-                    
-                    <!-- Green Continents -->
-                    <g fill="#15803d">
-                        <!-- North America -->
-                        <path d="M 105 65 C 110 50, 125 45, 138 52 C 140 60, 132 70, 138 78 C 130 82, 120 78, 115 85 C 108 82, 102 73, 105 65 Z" />
-                        <!-- South America -->
-                        <path d="M 138 85 C 145 82, 152 90, 152 98 C 150 106, 158 114, 155 122 C 152 128, 146 126, 143 118 C 140 110, 135 100, 135 92 C 135 87, 136 85, 138 85 Z" />
-                        <!-- Europe & Africa -->
-                        <path d="M 175 52 C 182 45, 195 48, 192 58 C 185 66, 178 63, 175 70 C 172 76, 180 84, 177 90 C 170 96, 164 88, 164 78 C 164 69, 168 58, 175 52 Z" />
-                    </g>
-                    
-                    <!-- Front Banner -->
-                    <path d="M 45 105 Q 150 70 255 105 L 250 125 Q 150 90 50 125 Z" fill="white" stroke="#d90429" stroke-width="3" stroke-linejoin="round" />
-                    
-                    <!-- Text Along Path -->
-                    <path id="nav-banner-text-path" d="M 52 118 Q 150 83 248 118" fill="none" stroke="none" />
-                    <text fill="#d90429" font-family="'Poppins', sans-serif" font-weight="700" font-size="12" letter-spacing="0.2">
-                        <textPath href="#nav-banner-text-path" startOffset="50%" text-anchor="middle">Vidhyashree Travels</textPath>
-                    </text>
+            <a href="#" class="logo-brand" id="nav-logo">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4" fill="none"/>
+                    <!-- Leaf background representing pure veg tours -->
+                    <path d="M50 20C65 20 75 35 75 50C75 65 65 75 50 75C35 75 25 65 25 50C25 35 35 20 50 20Z" fill="var(--color-veg-green-light)" opacity="0.2"/>
+                    <!-- Map marker/compass pointer hybrid -->
+                    <path d="M50 15L62 42L50 35L38 42L50 15Z" fill="var(--color-secondary)"/>
+                    <path d="M50 85L38 58L50 65L62 58L50 85Z" fill="var(--color-primary-light)"/>
+                    <!-- Compass Center point -->
+                    <circle cx="50" cy="50" r="5" fill="var(--color-secondary)"/>
+                    <!-- Veg Leaf emblem overlay -->
+                    <path d="M52 46C56 46 60 49 60 54C60 59 56 61 52 61C48 61 46 58 46 54C46 50 49 46 52 46Z" fill="var(--color-veg-green)" opacity="0.8"/>
+                    <path d="M52 50C53.5 50 55 51 55 53C55 55 53.5 56 52 56C50.5 56 49.5 55 49.5 53C49.5 51 50.5 50 52 50Z" fill="white"/>
                 </svg>
+                <div class="logo-text">
+                    <span class="logo-main">Vidhyashree</span>
+                    <span class="logo-sub">TRAVELS</span>
+                </div>
             </a>
             <nav class="nav-menu" id="nav-menu-links">
                 <a href="#home" class="nav-link active">Home</a>
@@ -657,38 +643,17 @@
     <footer class="main-footer">
         <div class="footer-container">
             <div class="footer-brand-col">
-                <div class="logo-brand mb-3">
-                    <svg width="130" height="74" viewBox="0 0 300 170" xmlns="http://www.w3.org/2000/svg" style="display: block;">
-                        <!-- Back Pink Loops -->
-                        <path d="M 90 95 C 40 85, 30 135, 90 120 Z" fill="#ff4d6d" stroke="#d90429" stroke-width="2.5" />
-                        <path d="M 210 95 C 260 85, 270 135, 210 120 Z" fill="#ff4d6d" stroke="#d90429" stroke-width="2.5" />
-                        
-                        <!-- Yellow Lining Accents -->
-                        <polygon points="50,110 58,125 43,120" fill="#ffd166" />
-                        <polygon points="250,110 242,125 257,120" fill="#ffd166" />
-                        
-                        <!-- Globe Base Circle -->
-                        <circle cx="150" cy="85" r="60" fill="white" stroke="#d90429" stroke-width="3.5" />
-                        
-                        <!-- Green Continents -->
-                        <g fill="#15803d">
-                            <!-- North America -->
-                            <path d="M 105 65 C 110 50, 125 45, 138 52 C 140 60, 132 70, 138 78 C 130 82, 120 78, 115 85 C 108 82, 102 73, 105 65 Z" />
-                            <!-- South America -->
-                            <path d="M 138 85 C 145 82, 152 90, 152 98 C 150 106, 158 114, 155 122 C 152 128, 146 126, 143 118 C 140 110, 135 100, 135 92 C 135 87, 136 85, 138 85 Z" />
-                            <!-- Europe & Africa -->
-                            <path d="M 175 52 C 182 45, 195 48, 192 58 C 185 66, 178 63, 175 70 C 172 76, 180 84, 177 90 C 170 96, 164 88, 164 78 C 164 69, 168 58, 175 52 Z" />
-                        </g>
-                        
-                        <!-- Front Banner -->
-                        <path d="M 45 105 Q 150 70 255 105 L 250 125 Q 150 90 50 125 Z" fill="white" stroke="#d90429" stroke-width="3" stroke-linejoin="round" />
-                        
-                        <!-- Text Along Path -->
-                        <path id="footer-banner-text-path" d="M 52 118 Q 150 83 248 118" fill="none" stroke="none" />
-                        <text fill="#d90429" font-family="'Poppins', sans-serif" font-weight="700" font-size="12" letter-spacing="0.2">
-                            <textPath href="#footer-banner-text-path" startOffset="50%" text-anchor="middle">Vidhyashree Travels</textPath>
-                        </text>
+                <div class="logo-brand text-white mb-3">
+                    <svg width="35" height="35" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="45" stroke="currentColor" stroke-width="4" fill="none"/>
+                        <path d="M50 15L62 42L50 35L38 42L50 15Z" fill="var(--color-secondary)"/>
+                        <path d="M50 85L38 58L50 65L62 58L50 85Z" fill="var(--color-primary-light)"/>
+                        <circle cx="50" cy="50" r="5" fill="var(--color-secondary)"/>
                     </svg>
+                    <div class="logo-text">
+                        <span class="logo-main text-white">Vidhyashree</span>
+                        <span class="logo-sub text-white-mute">TRAVELS</span>
+                    </div>
                 </div>
                 <p class="footer-desc">"Trusted travel company based in Bhilai, Chhattisgarh, specializing in domestic and international group tours with premium services and pure vegetarian meals."</p>
                 <div class="veg-badge-footer">
