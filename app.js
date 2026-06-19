@@ -6,6 +6,7 @@ const TOUR_PACKAGES = [
         id: "char-dham",
         title: "Char Dham Yatra Tour",
         category: "domestic",
+        location: "uttarakhand",
         duration: "12 Days / 11 Nights",
         price: "₹38,500",
         rating: "5.0",
@@ -34,6 +35,7 @@ const TOUR_PACKAGES = [
         id: "badri-kedar",
         title: "Badrinath Kedarnath Do Dham Yatra",
         category: "domestic",
+        location: "uttarakhand",
         duration: "8 Days / 7 Nights",
         price: "₹24,000",
         rating: "4.9",
@@ -60,6 +62,7 @@ const TOUR_PACKAGES = [
         id: "kashmir",
         title: "Kashmir Paradise Group Tour",
         category: "domestic",
+        location: "kashmir",
         duration: "7 Days / 6 Nights",
         price: "₹28,500",
         rating: "5.0",
@@ -88,6 +91,7 @@ const TOUR_PACKAGES = [
         id: "bhutan",
         title: "Bhutan Kingdom Wonders Tour",
         category: "international",
+        location: "bhutan",
         duration: "7 Days / 6 Nights",
         price: "₹32,000",
         rating: "4.9",
@@ -115,6 +119,7 @@ const TOUR_PACKAGES = [
         id: "dubai",
         title: "Dubai Glamour Group Tour",
         category: "international",
+        location: "dubai",
         duration: "6 Days / 5 Nights",
         price: "₹48,000",
         rating: "4.8",
@@ -142,6 +147,7 @@ const TOUR_PACKAGES = [
         id: "nepal",
         title: "Nepal Heritage & Scenic Tour",
         category: "international",
+        location: "nepal",
         duration: "6 Days / 5 Nights",
         price: "₹19,500",
         rating: "4.7",
@@ -168,6 +174,7 @@ const TOUR_PACKAGES = [
         id: "thailand",
         title: "Thailand Island Treasures Tour",
         category: "international",
+        location: "thailand",
         duration: "6 Days / 5 Nights",
         price: "₹34,500",
         rating: "4.8",
@@ -195,6 +202,7 @@ const TOUR_PACKAGES = [
         id: "rajasthan",
         title: "Rajasthan Heritage & Royal Tour",
         category: "domestic",
+        location: "rajasthan",
         duration: "7 Days / 6 Nights",
         price: "₹18,500",
         rating: "4.9",
@@ -216,8 +224,36 @@ const TOUR_PACKAGES = [
             { day: "Day 4", title: "Jodhpur to Udaipur via Ranakpur", desc: "Drive to Udaipur. Enroute visit the beautifully carved Jain Temples of Ranakpur." },
             { day: "Day 5-7", title: "Udaipur Lakes & Departure", desc: "Tour City Palace, Saheliyon-ki-Bari, and take a sunset boat ride on Lake Pichola. Drop at Udaipur/Jaipur." }
         ]
+    },
+    {
+        id: "kerala",
+        title: "Kerala Backwaters & Houseboat Tour",
+        category: "domestic",
+        location: "kerala",
+        duration: "6 Days / 5 Nights",
+        price: "₹21,500",
+        rating: "4.9",
+        reviews: "45 reviews",
+        img: "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=600&q=80",
+        bannerImg: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=80",
+        description: "Explore the Venice of the East. Float along serene backwaters in a luxury Alleppey houseboat, walk through the mist-covered tea plantations of Munnar, and visit Kovalam's golden beaches. A perfect nature escape with 100% pure veg meals.",
+        inclusions: [
+            "1 Night Premium Alleppey Houseboat + 4 Nights Deluxe Hotel rooms",
+            "100% Pure Veg daily meals cooked fresh",
+            "Cochin, Munnar, Thekkady & Alleppey tours",
+            "Sunderban style boating & Periyar Wildlife Safari tickets",
+            "Private AC Tour Cab for all transfers"
+        ],
+        itinerary: [
+            { day: "Day 1", title: "Cochin Arrival & Munnar Drive", desc: "Pick up from Cochin Airport. Drive through scenic Valara and Cheeyappara waterfalls to Munnar. Check in at resort." },
+            { day: "Day 2", title: "Munnar Tea Gardens Sightseeing", desc: "Visit Eravikulam National Park (Nilgiri Tahr), Mattupetty Dam, Echo Point, and stroll through Munnar tea gardens." },
+            { day: "Day 3", title: "Munnar to Thekkady Hill Station", desc: "Drive to Thekkady. Visit spice plantations and explore Periyar Lake Wildlife Sanctuary via local boat safari." },
+            { day: "Day 4", title: "Thekkady to Alleppey Houseboat", desc: "Drive to Alleppey. Board your private luxury houseboat. Cruise through palm-fringed canals, enjoying traditional veg meals." },
+            { day: "Day 5", title: "Alleppey to Kovalam Beach", desc: "Transfer to Kovalam. Relax on Lighthouse Beach, watch sunset, and explore local shopping streets." },
+            { day: "Day 6", title: "Trivandrum Sightseeing & Departure", desc: "Visit Sri Padmanabhaswamy Temple. Transfer to Trivandrum Airport for departure." }
+        ]
     }
-];
+];;
 
 /* ==========================================
    DOM ELEMENTS SELECTORS
@@ -414,30 +450,55 @@ function renderPackages(packages) {
     });
 }
 
+// Combined Filter Logic (Tab + Location Dropdown)
+function applyFilters() {
+    const activeTab = document.querySelector(".filter-btn.active");
+    const tabFilter = activeTab ? activeTab.getAttribute("data-filter") : "all";
+    
+    const locationSelect = document.getElementById("location-filter-select");
+    const locationFilter = locationSelect ? locationSelect.value : "all";
+    
+    let results = TOUR_PACKAGES;
+    
+    // 1. Filter by category tab
+    if (tabFilter !== "all") {
+        results = results.filter(p => p.category === tabFilter);
+    }
+    
+    // 2. Filter by location dropdown
+    if (locationFilter !== "all") {
+        results = results.filter(p => p.location === locationFilter);
+    }
+    
+    renderPackages(results);
+}
+
 // Category filter tabs
 filterButtons.forEach(btn => {
     btn.addEventListener("click", () => {
         filterButtons.forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         
-        const filterValue = btn.getAttribute("data-filter");
-        filterPackages(filterValue);
+        applyFilters();
     });
 });
 
-function filterPackages(category) {
-    if (category === "all") {
-        renderPackages(TOUR_PACKAGES);
-    } else {
-        const filtered = TOUR_PACKAGES.filter(p => p.category === category);
-        renderPackages(filtered);
-    }
+// Location Filter Dropdown Change
+const locationFilterSelect = document.getElementById("location-filter-select");
+if (locationFilterSelect) {
+    locationFilterSelect.addEventListener("change", applyFilters);
 }
 
 // Quick trigger filters from other links (e.g. footer)
 window.triggerFilter = function(category) {
     // Switch to packages page first
     window.location.hash = "packages";
+    
+    // Reset location select to "all" to avoid filter conflicts
+    const locationSelect = document.getElementById("location-filter-select");
+    if (locationSelect) {
+        locationSelect.value = "all";
+    }
     
     // Slight delay to ensure the DOM updates before clicking
     setTimeout(() => {
@@ -480,6 +541,12 @@ if (searchBtn) {
         
         // Redirect to packages page
         window.location.hash = "packages";
+        
+        // Reset location dropdown to 'all' to avoid search override conflicts
+        const locationSelect = document.getElementById("location-filter-select");
+        if (locationSelect) {
+            locationSelect.value = "all";
+        }
         
         // Reset category buttons filter to 'all' to show search results correctly
         filterButtons.forEach(b => b.classList.remove("active"));

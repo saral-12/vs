@@ -218,11 +218,30 @@
                     <p class="section-intro-text">Click on any package card to view details, detailed day-wise itinerary, pricing, and inclusions.</p>
                     <div class="accent-line"></div>
                     
-                    <!-- Filter Tabs -->
-                    <div class="filter-tabs-container">
-                        <button class="filter-btn active" data-filter="all">All Packages</button>
-                        <button class="filter-btn" data-filter="domestic">Domestic Tours</button>
-                        <button class="filter-btn" data-filter="international">International Tours</button>
+                    <!-- Filter Controls (Tabs + Location Dropdown) -->
+                    <div class="packages-filter-controls">
+                        <!-- Filter Tabs -->
+                        <div class="filter-tabs-container">
+                            <button class="filter-btn active" data-filter="all">All Packages</button>
+                            <button class="filter-btn" data-filter="domestic">Domestic Tours</button>
+                            <button class="filter-btn" data-filter="international">International Tours</button>
+                        </div>
+
+                        <!-- Location Dropdown Filter -->
+                        <div class="location-filter-container">
+                            <i class="fa-solid fa-location-dot location-icon"></i>
+                            <select id="location-filter-select" class="location-select">
+                                <option value="all">All Locations</option>
+                                <option value="kerala">Kerala</option>
+                                <option value="kashmir">Kashmir</option>
+                                <option value="uttarakhand">Uttarakhand</option>
+                                <option value="rajasthan">Rajasthan</option>
+                                <option value="bhutan">Bhutan</option>
+                                <option value="nepal">Nepal</option>
+                                <option value="thailand">Thailand</option>
+                                <option value="dubai">Dubai</option>
+                            </select>
+                        </div>
                     </div>
                 </div>
 
